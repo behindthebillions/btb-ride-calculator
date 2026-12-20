@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uber Annual Hidden Fee Calculator | Behind the Billions</title>
+<meta name="description" content="Estimate a year or five years of Uber spending. Use the fees on your receipts to calculate how much of the total they represent.">
+<style>
+:root{color-scheme:light;--ink:#12271f;--paper:#faf8f1;--green:#154c3c;--lime:#d9fa81;--muted:#526259;--rule:#d1d8ce}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main,header,footer{max-width:1140px;margin:auto;padding-inline:5%}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:82px;border-bottom:1px solid var(--rule)}.brand{font-size:20px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:12px}
+.brand svg{width:35px;height:35px}.mono,.tag,small{font:700 12px/1.4 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase}
+.tag{color:var(--green)}.mast{display:grid;grid-template-columns:1fr 30%;align-items:center;padding:42px 0 30px}
+h1{margin:12px 0;font:normal clamp(42px,5.1vw,69px)/1 Georgia,serif;letter-spacing:-.052em}p{margin:8px 0;color:var(--muted)}
+.mast p{max-width:570px;font-size:17px}.map{width:100%;height:auto}.panel{display:grid;grid-template-columns:1fr 1.07fr;border:1px solid var(--rule);border-radius:22px;background:#fff;box-shadow:0 12px 26px #243f2810}
+form,.bill{padding:clamp(22px,3.4vw,42px)}h2{letter-spacing:-.04em;font-size:26px;line-height:1.2;margin:0}
+button,a{font:inherit;color:var(--green);cursor:pointer;font-weight:600}button{border:none;background:none;text-decoration:underline;text-underline-offset:4px;padding:5px;font-size:14px}
+label{display:block;margin:18px 0 7px;font-weight:600;font-size:15px}.field{display:flex;align-items:center;border:1px solid #aebdb3;border-radius:9px;padding:9px 14px;gap:10px;color:var(--muted);background:#fcfdfb}
+.field:focus-within{outline:3px solid #77be9e}input{min-width:0;width:100%;background:none;font:600 23px/1.3 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);border:0;outline:0}input::placeholder{font-size:16px;font-weight:400}
+.hint{font-size:13px;margin:6px 0 0}#error{color:#a13217;font-weight:600;font-size:14px;margin:8px 0 0}.bill{position:relative;background:var(--green);border-radius:20px;color:white;display:flex;flex-direction:column;justify-content:space-between;gap:16px;overflow-wrap:anywhere}
+.bill small{color:var(--lime)}.bill .row:first-child{padding-bottom:14px;border-bottom:1px dashed #ffffff78}
+.sum{font:500 clamp(38px,4.7vw,62px)/1.2 'Segoe UI',sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:var(--lime)}
+.five{font-size:clamp(26px,3vw,39px);font-weight:500;line-height:1.2;letter-spacing:-.035em}.fees{border-top:1px dashed #ffffff78;padding-top:14px;font-size:15px}.fees .row{margin-top:6px;flex-wrap:wrap}.bill p{color:#d3e3d4;font-size:14px}
+details{margin:20px 0 35px;color:var(--muted);font-size:14px}summary{font-weight:650;cursor:pointer;color:var(--green)}
+.letter{background:#e9efdf;border-radius:18px;margin:26px 0;padding:28px 32px;display:flex;align-items:center;gap:25px;justify-content:space-between}
+.letter p{max-width:510px}.letter h2{margin-top:8px}#signup{max-width:100%;min-width:30%;text-align:center}
+iframe{width:100%;height:260px;border:0;background:white;border-radius:10px}.cta{display:inline-block;padding:13px 20px;color:white;background:var(--green);border-radius:9px;text-decoration:none}
+footer{padding-block:24px 38px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule)}[hidden]{display:none!important}
+@media(max-width:740px){header{height:68px}.brand{font-size:18px}header .mono{font-size:10px}.map{display:none}.mast,.panel{grid-template-columns:1fr}.mast{padding:28px 0 17px}h1{font-size:clamp(35px,9vw,48px)}.mast p{font-size:15px}.letter,footer{align-items:flex-start;flex-direction:column}.letter{padding:24px}#signup{width:100%;text-align:left}footer{gap:7px}}
+.field span{white-space:nowrap;flex-shrink:0}.field input{flex:1}.panel>*{min-width:0}.letter{overflow-wrap:anywhere}
+</style></head>
+<body>
+<header><div class="brand" translate="no"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#154c3c"/><path d="M8 27V17h5v10zm8 0V8h5v19zm8 0V12h5v15z" fill="#d9fa81"/></svg>Behind the Billions</div><span class="mono">Free tools</span></header>
+<main>
+<section class="mast"><div><div class="tag">Personal spending &nbsp; / &nbsp; 01</div>
+<h1>Uber Annual Hidden<br>Fee Calculator</h1>
+<p>What do your rides add up to? Enter your weekly trips and average receipt total to see a year of spending.</p></div>
+<svg class="map" viewBox="0 0 305 188" aria-hidden="true">
+<g stroke="#d6ddd3" stroke-width="2" fill="none"><path d="M3 72L103 10M14 100L147 18M16 142L220 15M43 168L267 28M116 170L296 57M184 171L301 98M33 48L110 170M70 27L155 166M109 10L207 162M166 7L259 151M220 15L293 133M280 26L305 67"/></g>
+<path d="M43 124L114 80Q120 76 125 83L156 130Q160 136 168 131L248 81" fill="none" stroke="#154c3c" stroke-width="6" stroke-linecap="round"/>
+<circle cx="43" cy="124" r="10" stroke="#154c3c" stroke-width="5" fill="#d9fa81"/>
+<path d="M248 81Q221 49 221 37a27 27 0 0154 0Q275 49 248 81" fill="#154c3c"/><circle cx="248" cy="36" r="11" fill="#d9fa81"/>
+<g transform="translate(99 105)"><path d="M1 33v-14Q0 11 11 10l16-19q3-4 10-4h31q6 0 11 5l15 17 19 6q6 2 6 9v9z" fill="#d9fa81" stroke="#12271f" stroke-width="3"/><path d="M35-7h15V8H22zm21 0h13L82 8H56z" fill="#154c3c"/><g fill="#12271f"><circle cx="23" cy="32" r="11"/><circle cx="94" cy="32" r="11"/></g><g fill="#faf8f1"><circle cx="23" cy="32" r="4"/><circle cx="94" cy="32" r="4"/></g></g></svg>
+</section>
+<section class="panel">
+<form id="inputs" novalidate><div class="row"><h2>Your rides</h2><button type="reset">Reset example</button></div>
+<label for="rides">Rides per week</label><div class="field"><input id="rides" type="number" min="0" max="1000" required step=".01" value="4" inputmode="decimal"><span>rides</span></div>
+<label for="fare">Average total per ride</label><div class="field"><span>$</span><input id="fare" type="number" min="0" max="1000000" step=".01" value="18.50" required inputmode="decimal" aria-describedby="allin"><span>USD</span></div>
+<p class="hint" id="allin">Use the final amount paid, including fees.</p>
+<label for="fee">Fees per ride <span style="font-weight:400">(optional)</span></label><div class="field"><span>$</span><input id="fee" type="number" min="0" max="1000000" step=".01" placeholder="From your receipt" inputmode="decimal" aria-describedby="known"><span>USD</span></div>
+<p class="hint" id="known">Enter only fees already included in your average total.</p><div id="error" role="alert"></div></form>
+<div class="bill" aria-live="polite" aria-atomic="true"><div class="row"><small>Your estimate</small><small id="count"></small></div>
+<div>One year<div class="sum" id="year"></div><p id="weekly"></p></div>
+<div>Five years<div class="five" id="five"></div></div>
+<div class="fees">Fees included in these totals<p id="unknown">A fare alone can’t tell us the fee amount. Add a fee from your receipt to see the breakdown.</p>
+<div id="breakdown" hidden><div class="row">One year <strong id="fy"></strong></div><div class="row">Five years <strong id="ff"></strong></div></div></div></div></section>
+<details><summary>How we calculate your estimate</summary><p>Weekly rides × average total × 52 gives annual spending. We multiply that by five for the five-year estimate. We apply the same formula to any fees you enter, which are already part of the total. We assume constant prices and trip frequency. Displayed amounts are rounded to cents. The starting figures are an example.</p><p>This tool cannot detect undisclosed fees. Your entries stay in your browser.</p></details>
+<section class="letter"><div><div class="tag">Free newsletter</div><h2>Read the fine print with us.</h2><p>Get the documents, calculations and questions behind each Behind the Billions investigation.</p></div>
+<div id="signup"><span id="pending">Signups opening soon</span></div></section>
+<noscript>This calculator needs JavaScript to update your totals.</noscript>
+</main>
+<footer><span>Behind the Billions · Independent editorial tool</span><span>Unaffiliated with Uber Technologies, Inc.</span></footer>
+<script>
+"use strict";
+const newsletter = "https://behindthebillions1.substack.com";
+const $ = id => document.getElementById(id);
+const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+function estimate(n,c,f){
+ const units=Math.round(n*100), cents=Math.round(c*100), fees=f===null?null:Math.round(f*100);
+ if(![n,c].every(Number.isFinite)||n<0||c<0||n>1000||c>1000000||(f!==null&&(!Number.isFinite(f)||f<0||f>c)))return null;
+ return [units*cents/10000,units*cents*52/10000,units*cents*260/10000,fees===null?null:units*fees*52/10000,fees===null?null:units*fees*260/10000];
+}
+function refresh(){
+ const n=$("rides").valueAsNumber,c=$("fare").valueAsNumber,f=$("fee").value===""?null:$("fee").valueAsNumber;
+ const a=$("inputs").checkValidity()?estimate(n,c,f):null;
+ $("error").textContent=a?"":f!==null&&f>c?"Fees can’t exceed the total per ride.":"Use nonnegative numbers with up to two decimal places. Check both required fields and limits.";
+ $("count").textContent=a?(n*52).toLocaleString("en-US",{maximumFractionDigits:2})+" rides / year":"";
+ for(const [i,id] of ["weekly","year","five","fy","ff"].entries())$(id).textContent=a&&a[i]!==null?usd.format(a[i])+(i===0?" per week":""):"—";
+ $("unknown").hidden=!a||f!==null;$("breakdown").hidden=!a||f===null;
+}
+$("inputs").addEventListener("input",refresh);$("inputs").addEventListener("submit",e=>{e.preventDefault();refresh()});
+$("inputs").addEventListener("reset",()=>queueMicrotask(refresh));refresh();
+if(newsletter){
+ const url=new URL("/subscribe",newsletter);
+ if(url.protocol==="https:"&&/^[a-z0-9-]+\.(substack|beehiiv)\.com$/.test(url.hostname)&&url.pathname==="/subscribe"){
+   $("pending").hidden=true;
+   if(url.hostname.endsWith(".substack.com")){
+     const box=document.createElement("iframe");box.src=url.origin+"/embed";box.title="Subscribe to Behind the Billions";box.loading="lazy";box.referrerPolicy="no-referrer";$("signup").append(box);
+   }
+   const link=document.createElement("a");link.href=url.href;link.textContent="Subscribe free ↗";link.className="cta";link.target="_blank";link.rel="noopener noreferrer";$("signup").append(link);
+ }
+}
+</script></body></html>
