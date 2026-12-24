@@ -1,67 +1,216 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Uber Annual Hidden Fee Calculator | Behind the Billions</title>
-<meta name="description" content="Estimate a year or five years of Uber spending. Use the fees on your receipts to calculate how much of the total they represent.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f2">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Annual &amp; 5-Year Hidden Fee Calculator — Price Receipts</title>
+<meta name="description" content="See what your rides, subscriptions and meals cost over one year and five years. Use your receipts to isolate fees already included in your total.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Price Receipts">
+<meta property="og:title" content="Annual &amp; 5-Year Hidden Fee Calculator — Price Receipts">
+<meta property="og:description" content="Price Receipts turns the amounts on your bills into annual and five-year spending and fee estimates.">
+<meta property="og:url" content="https://pricereceipts.com/">
+<link rel="canonical" href="https://pricereceipts.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc838'/%3E%3Cpath fill='%23152435' d='M7 5h18v23l-5-3-4 3-4-3-5 3z'/%3E%3Cpath stroke='white' stroke-width='2' d='M11 11h10M11 16h7'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light;--ink:#12271f;--paper:#faf8f1;--green:#154c3c;--lime:#d9fa81;--muted:#526259;--rule:#d1d8ce}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
-main,header,footer{max-width:1140px;margin:auto;padding-inline:5%}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header{height:82px;border-bottom:1px solid var(--rule)}.brand{font-size:20px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:12px}
-.brand svg{width:35px;height:35px}.mono,.tag,small{font:700 12px/1.4 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase}
-.tag{color:var(--green)}.mast{display:grid;grid-template-columns:1fr 30%;align-items:center;padding:42px 0 30px}
-h1{margin:12px 0;font:normal clamp(42px,5.1vw,69px)/1 Georgia,serif;letter-spacing:-.052em}p{margin:8px 0;color:var(--muted)}
-.mast p{max-width:570px;font-size:17px}.map{width:100%;height:auto}.panel{display:grid;grid-template-columns:1fr 1.07fr;border:1px solid var(--rule);border-radius:22px;background:#fff;box-shadow:0 12px 26px #243f2810}
-form,.bill{padding:clamp(22px,3.4vw,42px)}h2{letter-spacing:-.04em;font-size:26px;line-height:1.2;margin:0}
-button,a{font:inherit;color:var(--green);cursor:pointer;font-weight:600}button{border:none;background:none;text-decoration:underline;text-underline-offset:4px;padding:5px;font-size:14px}
-label{display:block;margin:18px 0 7px;font-weight:600;font-size:15px}.field{display:flex;align-items:center;border:1px solid #aebdb3;border-radius:9px;padding:9px 14px;gap:10px;color:var(--muted);background:#fcfdfb}
-.field:focus-within{outline:3px solid #77be9e}input{min-width:0;width:100%;background:none;font:600 23px/1.3 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);border:0;outline:0}input::placeholder{font-size:16px;font-weight:400}
-.hint{font-size:13px;margin:6px 0 0}#error{color:#a13217;font-weight:600;font-size:14px;margin:8px 0 0}.bill{position:relative;background:var(--green);border-radius:20px;color:white;display:flex;flex-direction:column;justify-content:space-between;gap:16px;overflow-wrap:anywhere}
-.bill small{color:var(--lime)}.bill .row:first-child{padding-bottom:14px;border-bottom:1px dashed #ffffff78}
-.sum{font:500 clamp(38px,4.7vw,62px)/1.2 'Segoe UI',sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:var(--lime)}
-.five{font-size:clamp(26px,3vw,39px);font-weight:500;line-height:1.2;letter-spacing:-.035em}.fees{border-top:1px dashed #ffffff78;padding-top:14px;font-size:15px}.fees .row{margin-top:6px;flex-wrap:wrap}.bill p{color:#d3e3d4;font-size:14px}
-details{margin:20px 0 35px;color:var(--muted);font-size:14px}summary{font-weight:650;cursor:pointer;color:var(--green)}
-.letter{background:#e9efdf;border-radius:18px;margin:26px 0;padding:28px 32px;display:flex;align-items:center;gap:25px;justify-content:space-between}
-.letter p{max-width:510px}.letter h2{margin-top:8px}#signup{max-width:100%;min-width:30%;text-align:center}
-iframe{width:100%;height:260px;border:0;background:white;border-radius:10px}.cta{display:inline-block;padding:13px 20px;color:white;background:var(--green);border-radius:9px;text-decoration:none}
-footer{padding-block:24px 38px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule)}[hidden]{display:none!important}
-@media(max-width:740px){header{height:68px}.brand{font-size:18px}header .mono{font-size:10px}.map{display:none}.mast,.panel{grid-template-columns:1fr}.mast{padding:28px 0 17px}h1{font-size:clamp(35px,9vw,48px)}.mast p{font-size:15px}.letter,footer{align-items:flex-start;flex-direction:column}.letter{padding:24px}#signup{width:100%;text-align:left}footer{gap:7px}}
-.field span{white-space:nowrap;flex-shrink:0}.field input{flex:1}.panel>*{min-width:0}.letter{overflow-wrap:anywhere}
-</style></head>
-<body>
-<header><div class="brand" translate="no"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#154c3c"/><path d="M8 27V17h5v10zm8 0V8h5v19zm8 0V12h5v15z" fill="#d9fa81"/></svg>Behind the Billions</div><span class="mono">Free tools</span></header>
+:root{color-scheme:light;--paper:#faf8f2;--ink:#132435;--yellow:#ffce3c;--line:#d7d9d6;--muted:#52616b;--mono:"Courier New",monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif;margin:0}
+header,main,footer{width:min(1090px,92%);margin:auto}
+h1,h2,p{margin:0}a,button,select{color:inherit;cursor:pointer}a{text-decoration:none}
+input,select,button{font:inherit}button{padding:0;border:none;background:none;text-align:left}
+[hidden]{display:none!important}svg{display:block;flex:none}button,a,summary,select,input{touch-action:manipulation}
+:focus-visible{outline:3px solid #0876b7;outline-offset:4px}
+header,footer,.row,nav,.actions,.brand,nav a,.actions a,.eyebrow,.case-head{display:flex;align-items:center;gap:12px}
+header,footer,.row,.case-head{justify-content:space-between}
+header{height:76px;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:23px;letter-spacing:-1.1px;gap:9px}
+nav{gap:29px}nav a{font-size:14px;font-weight:bold;gap:7px;min-height:44px}
+nav a:hover,.reset:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:1fr 30%;align-items:center;padding:38px 0 31px}
+.eyebrow,.micro,.case-head{font:700 12px/1.25 var(--mono);text-transform:uppercase;letter-spacing:1.3px}
+.eyebrow::before{content:"";width:25px;height:4px;background:#ecaa06}
+h1{font-size:clamp(41px,5.05vw,65px);line-height:1.01;letter-spacing:-.057em;margin:14px 0 16px;font-weight:800}
+mark{background:linear-gradient(transparent 69%,var(--yellow) 69% 91%,transparent 91%);color:inherit}
+.hero p{max-width:625px;font-size:17px;color:var(--muted);text-wrap:pretty}
+.sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.jump{display:none}
+.art{margin:auto;width:100%;max-width:300px}
+.panel{display:grid;gap:24px;grid-template-columns:.91fr 1.09fr;align-items:start}
+.panel>*,.field input,.row>*{min-width:0}
+form,.bill,.letter{padding:26px 30px;border-radius:17px}
+form{border:1px solid var(--line);background:white;scroll-margin-top:16px;box-shadow:0 4px 0 #16253606}
+h2{font-size:24px;letter-spacing:-.04em;line-height:1.18}
+.reset{font-weight:bold;font-size:13px;color:#415361;min-height:34px}
+label,.label{display:block;margin:18px 0 6px;font-size:14px;font-weight:bold}
+label span,.hint,.privacy,details p{font-weight:400;color:var(--muted)}
+select,.field{height:47px;background:#fff;border:1px solid #aeb8c1;border-radius:8px;display:flex;align-items:center;gap:9px;width:100%;padding:0 13px;color:var(--ink)}
+select{font-size:16px;font-weight:600}
+.field input{flex:1;max-width:100%;width:0;background:transparent;border:none;font-size:19px;font-weight:bold;line-height:1.3;color:inherit;padding:8px 0;font-variant-numeric:tabular-nums}
+.field input::placeholder{color:#66727c;font-weight:400;font-size:16px}
+.field input:focus-visible{outline:0}
+.field:focus-within{border-color:#095f94;box-shadow:0 0 0 2px #095f94}
+.field span{color:var(--muted);font-size:14px}
+.hint,.privacy,details p,#error{font-size:13px;line-height:1.45;margin-top:6px}
+#error:not(:empty){font-weight:bold;color:#922719;margin-top:12px}
+details{border-top:1px solid var(--line);margin-top:19px;padding-top:15px}
+summary{cursor:pointer;font-size:14px;font-weight:bold}
+.privacy{margin-top:12px;font-size:12px}
+.bill{background:var(--ink);color:white;border-radius:17px 17px 0 0;container-type:inline-size;font-variant-numeric:tabular-nums}
+.bill .micro{color:#d4dee7;letter-spacing:1px;flex-wrap:wrap;gap:9px}
+#count{color:#f8f9fb;font-weight:400;text-transform:none;font-size:13px;letter-spacing:0}
+.totals{border-block:1px dashed #74808b;margin:17px 0;padding:18px 0}
+.total-name{font-size:15px;color:#eef4f8;font-weight:600}
+.amount{letter-spacing:-.055em;font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+#year{font-size:clamp(29px,11cqw,57px);color:var(--yellow);margin:3px 0 6px}
+#weekly,.fees p{font-size:14px;color:#d2dde6}
+.future{margin-top:18px;flex-wrap:wrap;gap:4px 9px}
+#five{font-size:clamp(22px,6.7cqw,34px)}
+#year.long,#five.long{font-size:8.4cqw}
+.fees{font-size:15px}.fees p,#breakdown{margin-top:5px}
+#breakdown .row{flex-wrap:wrap;color:#d2dde6;gap:2px 10px;font-size:14px}
+#breakdown strong{color:var(--yellow);overflow-wrap:anywhere}
+.letter{background:var(--yellow);border-radius:0;position:relative;padding-block:21px 23px}
+.letter::after{content:"";height:9px;position:absolute;top:calc(100% - 1px);left:0;right:0;background:linear-gradient(135deg,var(--yellow) 6px,transparent 0) 0 0/17px 9px,linear-gradient(225deg,var(--yellow) 6px,transparent 0) 0 0/17px 9px}
+.letter h2{font-size:clamp(18px,1.73vw,21px);letter-spacing:-.035em;text-wrap:balance}
+.actions{margin-top:15px;gap:10px;flex-wrap:wrap}
+.actions a{justify-content:center;gap:8px;min-height:44px;border:1.5px solid var(--ink);padding:9px 15px;border-radius:8px;font-weight:bold;font-size:14px}
+.actions .primary{background:var(--ink);color:white}
+.actions a:hover{background:white;color:var(--ink)}
+#episodes{margin:54px 0 46px;scroll-margin-top:20px}
+#episodes h2{font-size:30px;margin:12px 0 19px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(5,1fr)}
+.cards button{border:1px solid var(--line);background:white;padding:17px 16px;border-radius:12px;display:flex;flex-direction:column;gap:11px;line-height:1.4}
+.cards button:hover{border-color:var(--ink);background:#fff5ca}
+.case-head{width:100%;letter-spacing:.6px}
+.case-head span{background:#ffdf81;border-radius:4px;padding:4px 7px}
+.cards b{font-size:18px;letter-spacing:-.035em}
+.cards small{font-size:14px;color:var(--muted)}
+.use{padding-top:4px;margin-top:auto;font-size:13px;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+footer{border-top:1px solid var(--line);padding:23px 0 34px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+footer b{font-size:16px;letter-spacing:-.5px;color:var(--ink)}
+@media(max-width:990px){
+ .panel{gap:15px;grid-template-columns:.95fr 1.05fr}form,.bill,.letter{padding:21px}
+ .cards{grid-template-columns:repeat(3,1fr)}.actions a{padding-inline:10px;font-size:13px}
+}
+@media(max-width:770px){
+ .panel{grid-template-columns:1fr;gap:17px}main,header,footer{max-width:590px}
+ .hero{display:block;padding:29px 0 23px}.art{display:none}
+ h1{font-size:clamp(25px,7.82vw,49px);margin:12px 0;line-height:1.09}
+ .jump{display:inline-flex;gap:7px;align-items:center;margin-top:12px;font-size:14px;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+ .hero p{font-size:15px}.cards{grid-template-columns:repeat(2,1fr)}
+ header{height:65px}.brand{font-size:20px;gap:7px}nav a:first-child{display:none}
+ nav a{font-size:13px}.eyebrow{font-size:11px}.row{gap:8px}
+ h2{font-size:22px}.reset{font-size:12px}
+ #episodes{margin:46px 0 31px}#episodes h2{font-size:25px}.actions a{flex:auto}
+ .cards button:last-child{grid-column:1/-1}.letter h2{font-size:19px}
+}
+@media(max-width:510px){
+ .cards{grid-template-columns:1fr;gap:10px}.cards button{gap:7px}
+ .cards button{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px}
+ .case-head svg{display:none}.cards small,.use{grid-column:1/-1}
+ .actions{display:grid;grid-template-columns:1fr}.actions a{font-size:14px}
+ form,.bill,.letter{padding:19px}.field input::placeholder{font-size:14px}
+}
+@media(max-width:360px){.brand{font-size:17px}nav a{font-size:12px}.brand svg{width:28px}.row{flex-wrap:wrap}.cards b{font-size:16px}form,.bill,.letter{padding:15px}}
+</style>
+</head>
+<body id="top">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="play" viewBox="0 0 24 18"><rect y="1" width="24" height="16" rx="5" fill="currentColor"/><path d="M10 5v8l6-4z" fill="white"/></symbol>
+ <symbol id="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<header>
+ <a class="brand" href="#top" translate="no"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#ffce3c"/><path d="M8 6h20v25l-5-3-5 3-5-3-5 3z" fill="#132435"/><path stroke="white" stroke-width="2.3" d="M12 13h12m-12 6h8"/></svg>Price Receipts</a>
+ <nav aria-label="Main"><a href="#episodes">Episode guides</a><a href="https://www.youtube.com/@PriceReceipts" target="_blank" rel="noopener noreferrer"><svg width="21" height="17" aria-hidden="true" style="color:#c7232b"><use href="#play"/></svg>YouTube<svg width="13" height="13" aria-hidden="true"><use href="#arrow"/></svg></a></nav>
+</header>
 <main>
-<section class="mast"><div><div class="tag">Personal spending &nbsp; / &nbsp; 01</div>
-<h1>Uber Annual Hidden<br>Fee Calculator</h1>
-<p>What do your rides add up to? Enter your weekly trips and average receipt total to see a year of spending.</p></div>
-<svg class="map" viewBox="0 0 305 188" aria-hidden="true">
-<g stroke="#d6ddd3" stroke-width="2" fill="none"><path d="M3 72L103 10M14 100L147 18M16 142L220 15M43 168L267 28M116 170L296 57M184 171L301 98M33 48L110 170M70 27L155 166M109 10L207 162M166 7L259 151M220 15L293 133M280 26L305 67"/></g>
-<path d="M43 124L114 80Q120 76 125 83L156 130Q160 136 168 131L248 81" fill="none" stroke="#154c3c" stroke-width="6" stroke-linecap="round"/>
-<circle cx="43" cy="124" r="10" stroke="#154c3c" stroke-width="5" fill="#d9fa81"/>
-<path d="M248 81Q221 49 221 37a27 27 0 0154 0Q275 49 248 81" fill="#154c3c"/><circle cx="248" cy="36" r="11" fill="#d9fa81"/>
-<g transform="translate(99 105)"><path d="M1 33v-14Q0 11 11 10l16-19q3-4 10-4h31q6 0 11 5l15 17 19 6q6 2 6 9v9z" fill="#d9fa81" stroke="#12271f" stroke-width="3"/><path d="M35-7h15V8H22zm21 0h13L82 8H56z" fill="#154c3c"/><g fill="#12271f"><circle cx="23" cy="32" r="11"/><circle cx="94" cy="32" r="11"/></g><g fill="#faf8f1"><circle cx="23" cy="32" r="4"/><circle cx="94" cy="32" r="4"/></g></g></svg>
-</section>
-<section class="panel">
-<form id="inputs" novalidate><div class="row"><h2>Your rides</h2><button type="reset">Reset example</button></div>
-<label for="rides">Rides per week</label><div class="field"><input id="rides" type="number" min="0" max="1000" required step=".01" value="4" inputmode="decimal"><span>rides</span></div>
-<label for="fare">Average total per ride</label><div class="field"><span>$</span><input id="fare" type="number" min="0" max="1000000" step=".01" value="18.50" required inputmode="decimal" aria-describedby="allin"><span>USD</span></div>
-<p class="hint" id="allin">Use the final amount paid, including fees.</p>
-<label for="fee">Fees per ride <span style="font-weight:400">(optional)</span></label><div class="field"><span>$</span><input id="fee" type="number" min="0" max="1000000" step=".01" placeholder="From your receipt" inputmode="decimal" aria-describedby="known"><span>USD</span></div>
-<p class="hint" id="known">Enter only fees already included in your average total.</p><div id="error" role="alert"></div></form>
-<div class="bill" aria-live="polite" aria-atomic="true"><div class="row"><small>Your estimate</small><small id="count"></small></div>
-<div>One year<div class="sum" id="year"></div><p id="weekly"></p></div>
-<div>Five years<div class="five" id="five"></div></div>
-<div class="fees">Fees included in these totals<p id="unknown">A fare alone can’t tell us the fee amount. Add a fee from your receipt to see the breakdown.</p>
-<div id="breakdown" hidden><div class="row">One year <strong id="fy"></strong></div><div class="row">Five years <strong id="ff"></strong></div></div></div></div></section>
-<details><summary>How we calculate your estimate</summary><p>Weekly rides × average total × 52 gives annual spending. We multiply that by five for the five-year estimate. We apply the same formula to any fees you enter, which are already part of the total. We assume constant prices and trip frequency. Displayed amounts are rounded to cents. The starting figures are an example.</p><p>This tool cannot detect undisclosed fees. Your entries stay in your browser.</p></details>
-<section class="letter"><div><div class="tag">Free newsletter</div><h2>Read the fine print with us.</h2><p>Get the documents, calculations and questions behind each Behind the Billions investigation.</p></div>
-<div id="signup"><span id="pending">Signups opening soon</span></div></section>
-<noscript>This calculator needs JavaScript to update your totals.</noscript>
+ <section class="hero" aria-labelledby="title">
+  <div><div class="eyebrow">Price Receipts &nbsp;/&nbsp; Free tool</div>
+  <h1 id="title">Annual &amp; 5-Year <br><mark>Hidden Fee</mark> Calculator<span class="sr-only"> — Price Receipts</span></h1>
+  <p>What does a small fee add up to? Pick a ride, meal or subscription and use your receipt to see how much you pay over time.</p>
+  <a class="jump" href="#episodes">Find your episode ↓</a></div>
+  <svg class="art" viewBox="0 0 320 224" aria-hidden="true" stroke="#132435" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <defs><pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#132435" stroke="none"/></pattern></defs>
+   <circle cx="162" cy="112" r="98" fill="#ffce3c" stroke="none"/><path fill="url(#dots)" stroke="none" d="M30 61h64v111H30zM226 80h70v107h-70z"/>
+   <g transform="rotate(-11 150 112)">
+    <path fill="#132435" d="M95 21h123v185l-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-15 8z"/>
+    <path fill="white" d="M88 14h123v185l-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-15 8z"/>
+    <path d="M108 37h54m-54 10h33" stroke-width="5"/><path d="M106 64h87m-87 86h87" stroke-dasharray="4 6"/>
+    <path d="M106 80h38m-38 15h23m-23 16h34m-34 17h19m-18 36h2m6 0h3m5 0h1m6 0h6m7 0h2m6 0h2m7 0h5m5 0h2m5 0h3m5 0h7"/>
+   </g>
+   <g transform="rotate(-40 197 112)">
+    <rect x="190" y="151" width="14" height="38" fill="white"/><rect x="185" y="173" width="24" height="56" rx="9" fill="#132435"/><path d="M191 184v31" stroke="white"/>
+    <circle cx="197" cy="110" r="52" fill="#132435"/><circle cx="197" cy="110" r="44" fill="#fff9df"/>
+   </g>
+   <path d="M162 103q1-14 16-23" fill="none" stroke-width="4"/><g transform="rotate(-11 197 110)">
+   <path d="M214 95q-4-9-17-9c-25 0-25 23 0 23s25 24 0 24q-13 0-18-9m18-46v63" stroke-width="6" fill="none"/></g>
+   <path d="M245 54l11-15m-2 25 18-5M52 35v20m-10-10h20M60 177v16m-8-8h16" fill="none"/>
+  </svg>
+ </section>
+ <section class="panel" aria-label="Calculator">
+  <form id="inputs" novalidate autocomplete="off">
+   <div class="row"><h2>Your receipt</h2><button class="reset" type="reset">Reset example</button></div>
+   <label for="mode">What are you checking?</label>
+   <select id="mode">
+    <option value="ride">Uber rides</option><option value="order">Delivery orders</option><option value="meal">Meals</option>
+    <option value="month">Monthly subscription</option><option value="annual">Annual subscription</option>
+   </select>
+   <div id="frequency">
+    <label for="rides" id="frequency-label">Rides per week</label><div class="field"><input id="rides" type="number" min="0" max="1000" required step=".01" value="4" inputmode="decimal"><span id="units">rides</span></div>
+   </div>
+   <label for="fare" id="amount-label">Average total per ride</label><div class="field"><span>$</span><input id="fare" type="number" min="0" max="1000000" step=".01" value="18.50" required inputmode="decimal" aria-describedby="allin"><span>USD</span></div>
+   <p class="hint" id="allin">Use the final amount paid, including fees.</p>
+   <label for="fee"><b id="fee-label">Fees per ride</b> <span>(optional)</span></label><div class="field"><span>$</span><input id="fee" type="number" min="0" max="1000000" step=".01" placeholder="From your receipt" inputmode="decimal" aria-describedby="known"><span>USD</span></div>
+   <p class="hint" id="known">Enter only fees already included in the total above.</p>
+   <div id="error" role="alert"></div>
+   <details><summary>How we calculate your estimate</summary>
+    <p>For rides, orders and meals, we multiply your weekly count by the average total and 52 weeks. For subscriptions, we use 12 monthly bills or one annual bill. Five years equals five times the annual estimate.</p>
+    <p>We apply the same math to the fees you enter. They’re part of the total, so we count them only once. We assume constant prices and frequency and round displayed amounts to cents. The starting ride figures are an example.</p>
+   </details>
+   <p class="privacy">Your entries stay in your browser. Estimate only — cannot detect undisclosed fees.</p>
+   <noscript>Enable JavaScript to calculate your totals.</noscript>
+  </form>
+  <div>
+   <section class="bill" aria-live="polite" aria-atomic="true" aria-label="Estimate">
+    <div class="row micro"><span>Your estimate</span><span id="count"></span></div>
+    <div class="totals">
+     <div class="total-name">One year</div><div class="amount" id="year">—</div><p id="weekly"></p>
+     <div class="row future"><div class="total-name">Five years</div><div class="amount" id="five">—</div></div>
+    </div>
+    <div class="fees"><b>Fees included in these totals</b>
+     <p id="unknown">Add a fee from your receipt to see the breakdown.</p>
+     <div id="breakdown" hidden><div class="row">One year <strong id="fy"></strong></div><div class="row">Five years <strong id="ff"></strong></div></div>
+    </div>
+   </section>
+   <section class="letter" aria-labelledby="signup-title">
+    <h2 id="signup-title">Get one real receipt breakdown every week — free.</h2>
+    <!-- Future Substack embed goes here after a separate consent and privacy review. -->
+    <div class="actions">
+     <a class="primary" href="https://behindthebillions1.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free<svg width="15" height="15" aria-hidden="true"><use href="#arrow"/></svg></a>
+     <a href="https://www.youtube.com/@PriceReceipts" target="_blank" rel="noopener noreferrer"><svg width="19" height="16" aria-hidden="true"><use href="#play"/></svg>Watch on YouTube</a>
+    </div>
+   </section>
+  </div>
+ </section>
+ <section id="episodes" aria-labelledby="guides">
+  <div class="eyebrow">Episode guides</div>
+  <h2 id="guides">Which bill are you checking?</h2>
+  <div class="cards">
+   <button data-mode="month"><span class="case-head"><span>EP 01</span><svg width="17" height="17" aria-hidden="true"><use href="#arrow"/></svg></span><b>YouTube TV</b><small>Use your last monthly bill, including any add-ons you keep.</small><span class="use">Check my TV bill</span></button>
+   <button data-mode="annual"><span class="case-head"><span>EP 02</span><svg width="17" height="17" aria-hidden="true"><use href="#arrow"/></svg></span><b>Amazon Prime</b><small>Enter your annual renewal price. Switch to monthly if you pay each month.</small><span class="use">Check my renewal</span></button>
+   <button data-mode="order"><span class="case-head"><span>EP 03</span><svg width="17" height="17" aria-hidden="true"><use href="#arrow"/></svg></span><b>Uber Eats</b><small>Find the service and delivery fees on a recent order and add them together.</small><span class="use">Check my orders</span></button>
+   <button data-mode="meal"><span class="case-head"><span>EP 04</span><svg width="17" height="17" aria-hidden="true"><use href="#arrow"/></svg></span><b>Big Mac</b><small>Use the total for your usual meal. Leave fees blank if none are itemized.</small><span class="use">Check my meals</span></button>
+   <button data-mode="month"><span class="case-head"><span>EP 05</span><svg width="17" height="17" aria-hidden="true"><use href="#arrow"/></svg></span><b>Rocket Money</b><small>Use the recurring membership charge on your statement. Leave out one-time costs.</small><span class="use">Check my subscription</span></button>
+  </div>
+ </section>
 </main>
-<footer><span>Behind the Billions · Independent editorial tool</span><span>Unaffiliated with Uber Technologies, Inc.</span></footer>
+<footer><b translate="no">Price Receipts</b><span>Independent editorial tool. No affiliation with the companies mentioned.</span></footer>
 <script>
 "use strict";
-const newsletter = "https://behindthebillions1.substack.com";
 const $ = id => document.getElementById(id);
 const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
 function estimate(n,c,f){
@@ -69,24 +218,57 @@ function estimate(n,c,f){
  if(![n,c].every(Number.isFinite)||n<0||c<0||n>1000||c>1000000||(f!==null&&(!Number.isFinite(f)||f<0||f>c)))return null;
  return [units*cents/10000,units*cents*52/10000,units*cents*260/10000,fees===null?null:units*fees*52/10000,fees===null?null:units*fees*260/10000];
 }
+const unitsByMode={ride:"ride",order:"order",meal:"meal",month:"month",annual:"year"};
 function refresh(){
+ const mode=$("mode").value, unit=unitsByMode[mode], bills=mode==="month"?12:mode==="annual"?1:0;
  const n=$("rides").valueAsNumber,c=$("fare").valueAsNumber,f=$("fee").value===""?null:$("fee").valueAsNumber;
- const a=$("inputs").checkValidity()?estimate(n,c,f):null;
- $("error").textContent=a?"":f!==null&&f>c?"Fees can’t exceed the total per ride.":"Use nonnegative numbers with up to two decimal places. Check both required fields and limits.";
- $("count").textContent=a?(n*52).toLocaleString("en-US",{maximumFractionDigits:2})+" rides / year":"";
- for(const [i,id] of ["weekly","year","five","fy","ff"].entries())$(id).textContent=a&&a[i]!==null?usd.format(a[i])+(i===0?" per week":""):"—";
+ const valid=$("inputs").checkValidity()&&(f===null||f<=c);
+ let a=null;
+ if(valid && bills){
+  const cents=Math.round(c*100), feeCents=f===null?null:Math.round(f*100);
+  a=[cents/100,cents*bills/100,cents*bills*5/100,f===null?null:feeCents*bills/100,f===null?null:feeCents*bills*5/100];
+ }else if(valid){a=estimate(n,c,f)}
+ const err=f!==null&&f>c?"Fees can’t exceed the total per "+unit+".":"Use nonnegative numbers with up to two decimals. Maximums are 1,000 per week and $1,000,000 per payment.";
+ $("error").textContent=a?"":$("inputs").querySelector(":invalid:not(:placeholder-shown)")||f>c?err:"";
+ const count=bills||Math.round(n*100)*52/100;
+ $("count").textContent=a?count.toLocaleString("en-US",{maximumFractionDigits:2})+" "+(bills?"payment":unit)+(count===1?"":"s")+" / year":"";
+ for(const [i,id] of ["weekly","year","five","fy","ff"].entries()){
+  const text=a&&a[i]!==null?usd.format(a[i]):"";
+  $(id).textContent=text?text+(i===0?" per "+(bills?unit:"week"):""):i===0?"Enter your receipt details to see totals.":"—";
+  $(id).classList.toggle("long",text.length>13);
+ }
  $("unknown").hidden=!a||f!==null;$("breakdown").hidden=!a||f===null;
 }
-$("inputs").addEventListener("input",refresh);$("inputs").addEventListener("submit",e=>{e.preventDefault();refresh()});
-$("inputs").addEventListener("reset",()=>queueMicrotask(refresh));refresh();
-if(newsletter){
- const url=new URL("/subscribe",newsletter);
- if(url.protocol==="https:"&&/^[a-z0-9-]+\.(substack|beehiiv)\.com$/.test(url.hostname)&&url.pathname==="/subscribe"){
-   $("pending").hidden=true;
-   if(url.hostname.endsWith(".substack.com")){
-     const box=document.createElement("iframe");box.src=url.origin+"/embed";box.title="Subscribe to Behind the Billions";box.loading="lazy";box.referrerPolicy="no-referrer";$("signup").append(box);
-   }
-   const link=document.createElement("a");link.href=url.href;link.textContent="Subscribe free ↗";link.className="cta";link.target="_blank";link.rel="noopener noreferrer";$("signup").append(link);
+function configure(clear){
+ const mode=$("mode").value,unit=unitsByMode[mode], recurring=mode==="month"||mode==="annual";
+ $("frequency").hidden=$("rides").disabled=recurring;
+ $("frequency-label").textContent=unit[0].toUpperCase()+unit.slice(1)+"s per week";
+ $("units").textContent=unit+"s";
+ $("amount-label").textContent=(recurring?"Total per ":"Average total per ")+unit;
+ $("fee-label").textContent="Fees per "+unit;
+ if(clear){
+  for(const id of ["rides","fare","fee"])$(id).value="";
+  $("rides").placeholder="Weekly count";$("fare").placeholder="Amount paid";
  }
+ refresh();
 }
-</script></body></html>
+$("inputs").addEventListener("input",e=>{if(e.target.id!=="mode")refresh()});
+$("mode").addEventListener("change",()=>configure(true));
+$("inputs").addEventListener("submit",e=>{e.preventDefault();refresh()});
+$("inputs").addEventListener("reset",event=>{
+ event.preventDefault();
+ $("mode").value="ride";
+ for(const id of ["rides","fare","fee"]){$(id).value=$(id).defaultValue}
+ configure(false);
+});
+for(const card of document.querySelectorAll(".cards button")){
+ card.addEventListener("click",()=>{
+  if($("mode").value!==card.dataset.mode){$("mode").value=card.dataset.mode;configure(true)}
+  $("inputs").scrollIntoView({block:"start"});
+  const first=$($("rides").disabled?"fare":"rides");first.focus({preventScroll:true});first.select();
+ });
+}
+configure(false);
+</script>
+</body>
+</html>
